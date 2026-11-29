@@ -6,28 +6,30 @@
   <title>Admin Absensi QR - MAS Darul Istiqomah</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f1f5f9; color: #1e293b; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #e2e8f0; color: #1e293b; }
 
     /* LOGIN */
-    #login-view { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: #e2e8f0; }
-    .login-box { background: #fff; width: 100%; max-width: 420px; padding: 28px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
-    .login-header { text-align: center; margin-bottom: 18px; }
-    .login-logo { width: 56px; height: 56px; background: #172b6b; color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.15rem; margin-bottom: 10px; }
+    #login-view { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-box { background: #fff; width: 100%; max-width: 420px; padding: 30px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    .login-header { text-align: center; margin-bottom: 20px; }
+    .login-logo { width: 58px; height: 58px; background: #172b6b; color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; margin-bottom: 10px; }
     .login-header h2 { font-size: 1.25rem; color: #0f172a; }
     .login-header p { font-size: 0.84rem; color: #64748b; margin-top: 3px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.78rem; font-weight: 600; color: #475569; margin-bottom: 4px; }
-    .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; }
-    .btn-login { width: 100%; padding: 11px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-top: 4px; }
-    .btn-login:disabled { background: #94a3b8; cursor: wait; }
-    .btn-setup-admin { width: 100%; padding: 9px; background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; margin-top: 10px; }
-    .btn-setup-admin:hover { background: #e2e8f0; }
-    .config-toggle { text-align: center; margin-top: 14px; }
-    .config-toggle a { font-size: 0.8rem; color: #2563eb; text-decoration: none; cursor: pointer; }
-    #supabase-config-box { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #cbd5e1; }
+    .field input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; }
+    .btn-login { width: 100%; padding: 12px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-top: 6px; }
+    .btn-login:hover { background: #1e40af; }
+    .btn-sec { width: 100%; padding: 10px; background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; margin-top: 8px; }
+    .btn-sec:hover { background: #e2e8f0; }
 
-    /* LAYOUT ADMIN */
-    #app-view { display: none; min-height: 100vh; }
+    .alert { padding: 11px 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; margin-top: 12px; display: none; word-break: break-word; line-height: 1.4; }
+    .alert-sukses { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .alert-gagal { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .alert-info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+    /* DASHBOARD ADMIN */
+    #app-view { display: none; min-height: 100vh; background: #f1f5f9; }
     .layout { display: flex; min-height: 100vh; }
     .sidebar { width: 255px; background: #172b6b; color: #fff; display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 50; }
     .sidebar-brand { padding: 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -45,10 +47,7 @@
     .main-area { flex: 1; margin-left: 255px; display: flex; flex-direction: column; }
     .topbar { background: #fff; height: 58px; padding: 0 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 40; }
     .topbar-title { font-weight: 700; color: #1e3a8a; font-size: 0.9rem; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
     .user-chip { background: #eff6ff; color: #1e40af; padding: 5px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; }
-    .btn-sm { background: #fff; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-
     .content { padding: 24px; max-width: 1260px; width: 100%; }
     .page-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
     .page-header h2 { font-size: 1.3rem; color: #0f172a; margin-bottom: 3px; }
@@ -56,7 +55,6 @@
     .btn { padding: 9px 14px; border-radius: 8px; border: none; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .btn-blue { background: #1d4ed8; color: #fff; }
     .btn-green { background: #16a34a; color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; margin-bottom: 22px; }
     .stat-card { background: #fff; border-radius: 12px; padding: 18px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 14px; }
@@ -67,7 +65,6 @@
     .stat-info span { font-size: 0.79rem; color: #64748b; }
 
     .panel { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 20px; margin-bottom: 20px; }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #f1f5f9; }
     th { background: #f8fafc; color: #475569; font-weight: 600; }
@@ -75,10 +72,6 @@
     .badge-hadir { background: #dcfce7; color: #166534; }
     .badge-terlambat { background: #fef3c7; color: #92400e; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
-
-    .alert { padding: 11px 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; margin-top: 12px; display: none; word-break: break-word; }
-    .alert-sukses { background: #dcfce7; color: #166534; }
-    .alert-gagal { background: #fee2e2; color: #991b1b; }
 
     .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 12px; }
     .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 15px; }
@@ -113,39 +106,24 @@
         <p>Login Administrator / Guru Piket</p>
       </div>
 
-      <form onsubmit="handleLogin(event)">
-        <div class="field">
-          <label>Username atau Email</label>
-          <input type="text" id="login-user" value="admin" placeholder="Masukkan admin atau email" required />
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" id="login-pass" value="admin" placeholder="Masukkan password" required />
-        </div>
-        <button type="submit" id="btn-submit-login" class="btn-login">Masuk ke Dashboard</button>
-      </form>
+      <div class="field">
+        <label>Username atau Email</label>
+        <input type="text" id="login-user" value="admin" placeholder="admin" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login-pass" value="admin" placeholder="admin" />
+      </div>
 
-      <button type="button" class="btn-setup-admin" onclick="aktifkanAkunAdminOtomatis()">
-        ✨ Belum punya akun? Klik untuk Buat Akun Admin (admin / admin)
+      <button type="button" id="btn-login" class="btn-login" onclick="prosesLogin()">
+        Masuk ke Dashboard
+      </button>
+
+      <button type="button" id="btn-daftar" class="btn-sec" onclick="prosesDaftarAdmin()">
+        ✨ Daftarkan Akun Admin Pertama Kali
       </button>
 
       <div id="login-msg" class="alert"></div>
-
-      <div class="config-toggle">
-        <a onclick="toggleConfig()">⚙️ Atur Koneksi Supabase (URL & Anon Key)</a>
-      </div>
-
-      <div id="supabase-config-box">
-        <div class="field">
-          <label>Supabase Project URL</label>
-          <input type="text" id="cfg-url" placeholder="https://xxxx.supabase.co" />
-        </div>
-        <div class="field">
-          <label>Supabase Anon Public Key</label>
-          <input type="text" id="cfg-key" placeholder="eyJhbGciOiJIUzI1NiIs..." />
-        </div>
-        <button type="button" class="btn btn-green" style="width:100%;" onclick="simpanKoneksi()">Simpan Koneksi Supabase</button>
-      </div>
     </div>
   </div>
 
@@ -178,479 +156,6 @@
         </div>
 
         <div class="sidebar-footer">
-          <button class="btn-logout" onclick="handleLogout()">Keluar Sesi</button>
+          <button class="btn-logout" onclick="prosesLogout()">Keluar Sesi</button>
         </div>
       </aside>
-
-      <div class="main-area">
-        <header class="topbar">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <button class="btn-sm" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-            <span class="topbar-title" id="top-school-title">MAS DARUL ISTIQOMAH (TP 2026/2027 - Ganjil)</span>
-          </div>
-          <div class="topbar-right">
-            <div class="user-chip" id="user-badge">Administrator</div>
-            <button class="btn-sm" onclick="muatSemuaData()">Segarkan</button>
-          </div>
-        </header>
-
-        <main class="content">
-          <section id="page-dashboard" class="page-sec">
-            <div class="page-header">
-              <div>
-                <h2>Dashboard Eksekutif Absensi</h2>
-                <p>Ringkasan data master siswa, petugas, dan kehadiran hari ini.</p>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn btn-blue" onclick="bukaHalaman('scanner', document.querySelectorAll('.menu-item')[5])">Buka Scanner QR</button>
-                <button class="btn btn-green" onclick="exportCSV()">Export Excel (CSV)</button>
-              </div>
-            </div>
-
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div class="stat-icon">🎓</div>
-                <div class="stat-info"><h3 id="stat-siswa">0</h3><span>Total Siswa Terdaftar</span></div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon">📚</div>
-                <div class="stat-info"><h3 id="stat-kelas">0</h3><span>Total Kelas Aktif</span></div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon green">✓</div>
-                <div class="stat-info"><h3 id="stat-hadir">0</h3><span>Hadir Tepat Waktu</span></div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon amber">⏰</div>
-                <div class="stat-info"><h3 id="stat-terlambat">0</h3><span>Terlambat Hari Ini</span></div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon">⏳</div>
-                <div class="stat-info"><h3 id="stat-belum">0</h3><span>Belum Absen Hari Ini</span></div>
-              </div>
-            </div>
-
-            <div class="panel">
-              <div class="panel-head">
-                <h3>Daftar Kehadiran Terbaru Hari Ini</h3>
-                <button class="btn btn-outline" onclick="bukaHalaman('rekap', document.querySelectorAll('.menu-item')[7])">Lihat Semua</button>
-              </div>
-              <div style="overflow-x:auto;">
-                <table>
-                  <thead>
-                    <tr><th>NIS</th><th>Nama Siswa</th><th>Kelas</th><th>Tanggal & Jam</th><th>Token QR</th><th>Status</th></tr>
-                  </thead>
-                  <tbody id="tabel-dashboard"></tbody>
-                </table>
-              </div>
-            </div>
-          </section>
-
-          <section id="page-identitas" class="page-sec" style="display:none;">
-            <div class="page-header"><div><h2>Identitas Sekolah & Jam Masuk</h2><p>Pengaturan nama sekolah dan batas waktu terlambat.</p></div></div>
-            <div class="panel" style="max-width:520px;">
-              <div class="field"><label>Nama Sekolah / Madrasah</label><input type="text" id="set-nama-sekolah" /></div>
-              <div class="field"><label>Tahun Pelajaran</label><input type="text" id="set-tp" /></div>
-              <div class="field"><label>Batas Jam Masuk</label><input type="time" id="set-batas-jam" /></div>
-              <button class="btn btn-blue" onclick="simpanIdentitas()">Simpan Pengaturan</button>
-              <div id="alert-identitas" class="alert alert-sukses">Pengaturan disimpan!</div>
-            </div>
-          </section>
-
-          <section id="page-guru" class="page-sec" style="display:none;">
-            <div class="page-header"><div><h2>Data Guru & Akun Petugas Piket</h2><p>Daftarkan akun login baru untuk guru piket.</p></div></div>
-            <div class="panel" style="max-width:480px;">
-              <form onsubmit="handleTambahGuru(event)">
-                <div class="field"><label>Username Guru (tanpa spasi, misal: piket1)</label><input type="text" id="guru-email" placeholder="piket1" required /></div>
-                <div class="field"><label>Password (Minimal 6 karakter)</label><input type="password" id="guru-password" minlength="6" required /></div>
-                <button type="submit" class="btn btn-green">Buat Akun Guru</button>
-              </form>
-              <div id="guru-status" class="alert"></div>
-            </div>
-          </section>
-
-          <section id="page-kelas" class="page-sec" style="display:none;">
-            <div class="page-header"><div><h2>Data Kelas</h2><p>Daftar kelas berdasarkan data siswa aktif.</p></div></div>
-            <div class="panel">
-              <table>
-                <thead><tr><th>No</th><th>Nama Kelas</th><th>Jumlah Siswa</th><th>Status</th></tr></thead>
-                <tbody id="tabel-kelas"></tbody>
-              </table>
-            </div>
-          </section>
-
-          <section id="page-siswa" class="page-sec" style="display:none;">
-            <div class="page-header"><div><h2>Data Siswa & Token QR</h2><p>Tambah siswa baru dan lihat daftar siswa terdaftar.</p></div></div>
-            <div class="panel">
-              <form onsubmit="handleTambahSiswa(event)">
-                <div class="form-row">
-                  <div class="field"><label>NIS</label><input type="text" id="in-nis" required /></div>
-                  <div class="field"><label>Nama Lengkap</label><input type="text" id="in-nama" required /></div>
-                  <div class="field"><label>Kelas</label><input type="text" id="in-kelas" placeholder="X IPA 1" required /></div>
-                  <div class="field"><label>Token QR (Opsional)</label><input type="text" id="in-token" placeholder="Otomatis" /></div>
-                </div>
-                <button type="submit" class="btn btn-blue">Simpan Siswa</button>
-              </form>
-              <div id="siswa-status" class="alert"></div>
-            </div>
-            <div class="panel">
-              <div style="overflow-x:auto;">
-                <table>
-                  <thead><tr><th>NIS</th><th>Nama Lengkap</th><th>Kelas</th><th>Token QR</th><th>Status</th></tr></thead>
-                  <tbody id="tabel-siswa"></tbody>
-                </table>
-              </div>
-            </div>
-          </section>
-
-          <section id="page-scanner" class="page-sec" style="display:none;">
-            <div class="page-header"><div><h2>Scanner QR Kamera</h2><p>Arahkan kartu QR siswa ke kamera.</p></div></div>
-            <div class="panel" style="max-width:480px;">
-              <div id="reader" style="width:100%;"></div>
-              <div id="hasil-scan" class="alert" style="text-align:center;"></div>
-            </div>
-          </section>
-
-          <section id="page-kartu" class="page-sec" style="display:none;">
-            <div class="page-header no-print">
-              <div><h2>Cetak Kartu Pelajar QR</h2><p>Cetak kartu QR per kelas atau seluruh siswa.</p></div>
-              <div style="display:flex; gap:8px;">
-                <select id="filter-kelas-kartu" onchange="renderKartuQR()" style="padding:8px 12px; border-radius:8px; border:1px solid #cbd5e1;"><option value="">Semua Kelas</option></select>
-                <button class="btn btn-green" onclick="window.print()">Cetak / PDF</button>
-              </div>
-            </div>
-            <div class="panel"><div id="wadah-kartu" class="qr-grid"></div></div>
-          </section>
-
-          <section id="page-rekap" class="page-sec" style="display:none;">
-            <div class="page-header">
-              <div><h2>Rekap & Export Laporan</h2><p>Unduh laporan absensi bulanan ke Excel (CSV).</p></div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input type="month" id="filter-bulan" onchange="muatRekap()" style="padding:8px 12px; border-radius:8px; border:1px solid #cbd5e1;" />
-                <select id="filter-kelas" onchange="muatRekap()" style="padding:8px 12px; border-radius:8px; border:1px solid #cbd5e1;"><option value="">Semua Kelas</option></select>
-                <button class="btn btn-green" onclick="exportCSV()">Export Excel (CSV)</button>
-              </div>
-            </div>
-            <div class="panel">
-              <div style="overflow-x:auto;">
-                <table>
-                  <thead><tr><th>Tanggal</th><th>Jam</th><th>NIS</th><th>Nama Siswa</th><th>Kelas</th><th>Status</th></tr></thead>
-                  <tbody id="tabel-rekap"></tbody>
-                </table>
-              </div>
-            </div>
-          </section>
-        </main>
-      </div>
-    </div>
-  </div>
-
-  <!-- Supabase & QR Libraries dimuat di akhir agar tampilan instan -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/html5-qrcode"></script>
-  <script>
-    const DEFAULT_URL = 'https://jtddkcerbafvrqhludkv.supabase.co';
-    const DEFAULT_KEY = 'sb_publishable_5gMuqh707MV-qPRVd2aIHQ_mtkYvz6f';
-
-    let supabaseUrl = localStorage.getItem('sb_url') || DEFAULT_URL;
-    let supabaseKey = localStorage.getItem('sb_key') || DEFAULT_KEY;
-    let db = null;
-
-    let dataSiswaCache = [];
-    let dataRekapCache = [];
-    let scannerAktif = null;
-    let sedangMemproses = false;
-
-    let namaSekolah = localStorage.getItem('namaSekolah') || 'MAS DARUL ISTIQOMAH';
-    let tahunPelajaran = localStorage.getItem('tahunPelajaran') || 'TP 2026/2027 - Ganjil';
-    let batasJamMasuk = localStorage.getItem('batasJamMasuk') || '07:15';
-
-    document.getElementById('filter-bulan').value = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }).slice(0, 7);
-    document.getElementById('cfg-url').value = supabaseUrl.includes('PROYEK-ANDA') ? '' : supabaseUrl;
-    document.getElementById('cfg-key').value = supabaseKey.includes('MASUKKAN_ANON') ? '' : supabaseKey;
-
-    function tampilPesanLogin(teks, sukses) {
-      const box = document.getElementById('login-msg');
-      box.textContent = teks;
-      box.className = 'alert ' + (sukses ? 'alert-sukses' : 'alert-gagal');
-      box.style.display = 'block';
-    }
-
-    function initSupabase() {
-      if (typeof window.supabase === 'undefined') {
-        tampilPesanLogin('Library Supabase gagal dimuat. Periksa koneksi internet Anda lalu muat ulang halaman.', false);
-        return false;
-      }
-      if (supabaseUrl.startsWith('http') && !supabaseUrl.includes('PROYEK-ANDA') && supabaseKey.length > 20) {
-        db = window.supabase.createClient(supabaseUrl, supabaseKey);
-        return true;
-      }
-      document.getElementById('supabase-config-box').style.display = 'block';
-      return false;
-    }
-
-    function toggleConfig() {
-      const box = document.getElementById('supabase-config-box');
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
-    }
-
-    function simpanKoneksi() {
-      const u = document.getElementById('cfg-url').value.trim();
-      const k = document.getElementById('cfg-key').value.trim();
-      if (!u.startsWith('https://') || k.length < 20) {
-        tampilPesanLogin('Project URL harus diawali https:// dan Anon Key harus lengkap.', false);
-        return;
-      }
-      localStorage.setItem('sb_url', u);
-      localStorage.setItem('sb_key', k);
-      supabaseUrl = u;
-      supabaseKey = k;
-      initSupabase();
-      tampilPesanLogin('Koneksi Supabase tersimpan! Sekarang klik "Buat Akun Admin" atau "Masuk ke Dashboard".', true);
-    }
-
-    function konversiKredensial(userRaw, passRaw) {
-      let email = userRaw.trim().toLowerCase();
-      if (email === 'admin' || email === 'admi') email = 'admin@darulistiqomah.sch.id';
-      else if (!email.includes('@')) email += '@darulistiqomah.sch.id';
-
-      let password = passRaw === 'admin' ? 'Admin123456!' : passRaw;
-      return { email, password };
-    }
-
-    async function aktifkanAkunAdminOtomatis() {
-      if (!initSupabase()) {
-        tampilPesanLogin('Isi dulu Supabase Project URL & Anon Public Key di bawah ini.', false);
-        return;
-      }
-      tampilPesanLogin('Mendaftarkan akun admin resmi ke Supabase...', true);
-      const { email, password } = konversiKredensial('admin', 'admin');
-      const { data, error } = await db.auth.signUp({ email, password });
-
-      if (error) {
-        if (error.message.toLowerCase().includes('already registered')) {
-          tampilPesanLogin('Akun admin sudah terdaftar! Silakan langsung klik "Masuk ke Dashboard".', true);
-        } else {
-          tampilPesanLogin('Gagal membuat akun: ' + error.message, false);
-        }
-        return;
-      }
-
-      if (data.session) {
-        tampilPesanLogin('Akun admin berhasil dibuat & langsung masuk...', true);
-        cekSesi();
-      } else {
-        tampilPesanLogin('Akun admin berhasil dibuat! Jika gagal masuk, matikan "Confirm email" di Supabase > Authentication > Providers > Email.', true);
-      }
-    }
-
-    async function cekSesi() {
-      if (!initSupabase()) return;
-      const { data: { session } } = await db.auth.getSession();
-      if (session) {
-        document.getElementById('login-view').style.display = 'none';
-        document.getElementById('app-view').style.display = 'block';
-        document.getElementById('user-badge').textContent = session.user.email.split('@')[0];
-        muatSemuaData();
-      }
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
-      if (!initSupabase()) {
-        tampilPesanLogin('Isi dulu Supabase Project URL & Anon Public Key di bawah ini.', false);
-        return;
-      }
-
-      const btn = document.getElementById('btn-submit-login');
-      const { email, password } = konversiKredensial(
-        document.getElementById('login-user').value,
-        document.getElementById('login-pass').value
-      );
-
-      btn.disabled = true;
-      btn.textContent = 'Sedang masuk...';
-
-      const { error } = await db.auth.signInWithPassword({ email, password });
-
-      btn.disabled = false;
-      btn.textContent = 'Masuk ke Dashboard';
-
-      if (error) {
-        tampilPesanLogin('Gagal masuk: ' + error.message + '. Klik tombol "Buat Akun Admin" di bawah jika belum dibuat.', false);
-      } else {
-        cekSesi();
-      }
-    }
-
-    async function handleLogout() {
-      if (scannerAktif) await scannerAktif.clear();
-      await db.auth.signOut();
-      location.reload();
-    }
-
-    function terapkanIdentitas() {
-      document.getElementById('login-school-name').textContent = namaSekolah;
-      document.getElementById('side-school-name').textContent = namaSekolah;
-      document.getElementById('side-tp').textContent = tahunPelajaran;
-      document.getElementById('top-school-title').textContent = `${namaSekolah} (${tahunPelajaran})`;
-      document.getElementById('set-nama-sekolah').value = namaSekolah;
-      document.getElementById('set-tp').value = tahunPelajaran;
-      document.getElementById('set-batas-jam').value = batasJamMasuk;
-    }
-    terapkanIdentitas();
-
-    function simpanIdentitas() {
-      namaSekolah = document.getElementById('set-nama-sekolah').value.trim() || 'MAS DARUL ISTIQOMAH';
-      tahunPelajaran = document.getElementById('set-tp').value.trim() || 'TP 2026/2027 - Ganjil';
-      batasJamMasuk = document.getElementById('set-batas-jam').value || '07:15';
-      localStorage.setItem('namaSekolah', namaSekolah);
-      localStorage.setItem('tahunPelajaran', tahunPelajaran);
-      localStorage.setItem('batasJamMasuk', batasJamMasuk);
-      terapkanIdentitas();
-      const al = document.getElementById('alert-identitas');
-      al.style.display = 'block';
-      setTimeout(() => al.style.display = 'none', 2000);
-    }
-
-    function bukaHalaman(namaHalaman, elMenu) {
-      document.querySelectorAll('.page-sec').forEach(sec => sec.style.display = 'none');
-      document.getElementById('page-' + namaHalaman).style.display = 'block';
-      document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-      if (elMenu) elMenu.classList.add('active');
-      document.getElementById('sidebar').classList.remove('open');
-
-      if (namaHalaman === 'scanner') mulaiScanner();
-      if (namaHalaman === 'kartu') renderKartuQR();
-      if (namaHalaman === 'rekap') muatRekap();
-    }
-
-    async function muatSemuaData() {
-      const hariIni = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
-      const [resSiswa, resAbsen] = await Promise.all([
-        db.from('siswa').select('*').eq('aktif', true).order('kelas').order('nama_lengkap'),
-        db.from('absensi').select('tanggal, jam_masuk, status, siswa!inner(nis, nama_lengkap, kelas, qr_token)').eq('tanggal', hariIni).order('jam_masuk', { ascending: false })
-      ]);
-
-      dataSiswaCache = resSiswa.data || [];
-      const daftarHariIni = resAbsen.data || [];
-      const kelasUnik = [...new Set(dataSiswaCache.map(s => s.kelas))].sort();
-
-      document.getElementById('stat-siswa').textContent = dataSiswaCache.length;
-      document.getElementById('stat-kelas').textContent = kelasUnik.length;
-      document.getElementById('stat-hadir').textContent = daftarHariIni.filter(a => a.status === 'Hadir').length;
-      document.getElementById('stat-terlambat').textContent = daftarHariIni.filter(a => a.status === 'Terlambat').length;
-      document.getElementById('stat-belum').textContent = Math.max(0, dataSiswaCache.length - daftarHariIni.length);
-
-      document.getElementById('tabel-dashboard').innerHTML = daftarHariIni.slice(0, 10).map(r => `
-        <tr>
-          <td>${r.siswa.nis}</td>
-          <td><strong>${r.siswa.nama_lengkap}</strong></td>
-          <td>${r.siswa.kelas}</td>
-          <td>${r.tanggal} (${r.jam_masuk.slice(0, 5)})</td>
-          <td><span class="badge badge-blue">${r.siswa.qr_token}</span></td>
-          <td><span class="badge ${r.status === 'Hadir' ? 'badge-hadir' : 'badge-terlambat'}">${r.status}</span></td>
-        </tr>
-      `).join('') || `<tr><td colspan="6" style="text-align:center;color:#64748b;">Belum ada scan absensi hari ini.</td></tr>`;
-
-      ['filter-kelas', 'filter-kelas-kartu'].forEach(id => {
-        const el = document.getElementById(id);
-        el.innerHTML = '<option value="">Semua Kelas</option>' + kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
-      });
-
-      document.getElementById('tabel-kelas').innerHTML = kelasUnik.map((k, i) => `
-        <tr><td>${i + 1}</td><td><strong>${k}</strong></td><td>${dataSiswaCache.filter(s => s.kelas === k).length} Siswa</td><td><span class="badge badge-hadir">Aktif</span></td></tr>
-      `).join('') || `<tr><td colspan="4" style="text-align:center;">Belum ada data kelas.</td></tr>`;
-
-      document.getElementById('tabel-siswa').innerHTML = dataSiswaCache.map(s => `
-        <tr><td>${s.nis}</td><td><strong>${s.nama_lengkap}</strong></td><td>${s.kelas}</td><td><span class="badge badge-blue">${s.qr_token}</span></td><td><span class="badge badge-hadir">Aktif</span></td></tr>
-      `).join('') || `<tr><td colspan="5" style="text-align:center;">Belum ada data siswa.</td></tr>`;
-    }
-
-    async function handleTambahSiswa(e) {
-      e.preventDefault();
-      const nis = document.getElementById('in-nis').value.trim();
-      const nama = document.getElementById('in-nama').value.trim();
-      const kelas = document.getElementById('in-kelas').value.trim();
-      const token = document.getElementById('in-token').value.trim() || ('QR-' + nis + '-' + Math.floor(100 + Math.random() * 900));
-      const box = document.getElementById('siswa-status');
-      const { error } = await db.from('siswa').insert([{ nis, nama_lengkap: nama, kelas, qr_token: token }]);
-      box.style.display = 'block';
-      if (error) { box.className = 'alert alert-gagal'; box.textContent = error.message; }
-      else { box.className = 'alert alert-sukses'; box.textContent = `Siswa ${nama} tersimpan (${token})`; e.target.reset(); muatSemuaData(); }
-    }
-
-    async function handleTambahGuru(e) {
-      e.preventDefault();
-      const { email, password } = konversiKredensial(
-        document.getElementById('guru-email').value,
-        document.getElementById('guru-password').value
-      );
-      const box = document.getElementById('guru-status');
-      const { error } = await db.auth.signUp({ email, password });
-      box.style.display = 'block';
-      if (error) { box.className = 'alert alert-gagal'; box.textContent = error.message; }
-      else { box.className = 'alert alert-sukses'; box.textContent = 'Akun guru berhasil dibuat!'; e.target.reset(); }
-    }
-
-    function mulaiScanner() {
-      if (scannerAktif || typeof Html5QrcodeScanner === 'undefined') return;
-      scannerAktif = new Html5QrcodeScanner("reader", { fps: 10, qrbox: { width: 230, height: 230 } }, false);
-      scannerAktif.render(async (decodedText) => {
-        if (sedangMemproses) return;
-        sedangMemproses = true;
-        const box = document.getElementById('hasil-scan');
-        const { data, error } = await db.rpc('proses_scan_qr', { p_qr_token: decodedText.trim(), p_batas_masuk: batasJamMasuk + ':00' });
-        box.style.display = 'block';
-        if (error || !data.sukses) { box.className = 'alert alert-gagal'; box.textContent = error ? error.message : data.pesan; }
-        else { box.className = 'alert alert-sukses'; box.textContent = `${data.nama} (${data.kelas}) - ${data.status} (${data.jam})`; muatSemuaData(); }
-        setTimeout(() => { sedangMemproses = false; }, 3000);
-      });
-    }
-
-    function renderKartuQR() {
-      const kelasFilter = document.getElementById('filter-kelas-kartu').value;
-      const wadah = document.getElementById('wadah-kartu');
-      wadah.innerHTML = '';
-      const daftar = kelasFilter ? dataSiswaCache.filter(s => s.kelas === kelasFilter) : dataSiswaCache;
-      daftar.forEach((siswa, idx) => {
-        const card = document.createElement('div');
-        card.className = 'id-card';
-        card.innerHTML = `<div class="school">${namaSekolah}</div><div class="qr-box" id="qr-item-${idx}"></div><div class="nama">${siswa.nama_lengkap}</div><div class="meta">NIS: ${siswa.nis} | Kelas: ${siswa.kelas}</div>`;
-        wadah.appendChild(card);
-        if (typeof QRCode !== 'undefined') new QRCode(document.getElementById(`qr-item-${idx}`), { text: siswa.qr_token, width: 120, height: 120 });
-      });
-    }
-
-    async function muatRekap() {
-      const bulan = document.getElementById('filter-bulan').value;
-      const kelas = document.getElementById('filter-kelas').value;
-      const [tahun, bln] = bulan.split('-');
-      let query = db.from('absensi').select('tanggal, jam_masuk, status, siswa!inner(nis, nama_lengkap, kelas)')
-        .gte('tanggal', `${tahun}-${bln}-01`).lte('tanggal', new Date(tahun, bln, 0).toISOString().slice(0, 10))
-        .order('tanggal', { ascending: false }).order('jam_masuk', { ascending: false });
-      if (kelas) query = query.eq('siswa.kelas', kelas);
-      const { data } = await query;
-      dataRekapCache = data || [];
-      document.getElementById('tabel-rekap').innerHTML = dataRekapCache.map(r => `
-        <tr><td>${r.tanggal}</td><td>${r.jam_masuk.slice(0, 5)}</td><td>${r.siswa.nis}</td><td><strong>${r.siswa.nama_lengkap}</strong></td><td>${r.siswa.kelas}</td><td><span class="badge ${r.status === 'Hadir' ? 'badge-hadir' : 'badge-terlambat'}">${r.status}</span></td></tr>
-      `).join('') || `<tr><td colspan="6" style="text-align:center;color:#64748b;">Tidak ada data absensi.</td></tr>`;
-    }
-
-    function exportCSV() {
-      if (dataRekapCache.length === 0) return alert('Belum ada data untuk diexport.');
-      const header = ['Tanggal;Jam Masuk;NIS;Nama Siswa;Kelas;Status'];
-      const rows = dataRekapCache.map(r => `${r.tanggal};${r.jam_masuk};"${r.siswa.nis}";"${r.siswa.nama_lengkap}";"${r.siswa.kelas}";${r.status}`);
-      const blob = new Blob(['﻿' + header.concat(rows).join('
-')], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Rekap-Absensi-${document.getElementById('filter-bulan').value}.csv`;
-      link.click();
-    }
-
-    cekSesi();
-  </script>
-</body>
-</html>
